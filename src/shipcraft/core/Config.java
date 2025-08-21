@@ -93,6 +93,8 @@ public class Config {
     public static String AI_PATH;
     /** Название главного класса подгружаемого AI */
     public static String SCRIPT_MAIN;
+    /** Требовать, чтобы скрипт возвращал объект, реализующий ShipAI (строгий режим) */
+    public static boolean REQUIRE_SCRIPT_IMPLEMENTS_SHIP_AI;
     private static SmartProperties prop;
 
     private static void init() {
@@ -175,6 +177,8 @@ public class Config {
         AI_PATH = prop.getProperty("AI_PATH", "AI");
         /** Название главного класса подгружаемого AI */
         SCRIPT_MAIN = prop.getProperty("SCRIPT_MAIN", "Main");
+        /** Строгая проверка интерфейса ShipAI */
+        REQUIRE_SCRIPT_IMPLEMENTS_SHIP_AI = prop.getProperty("REQUIRE_SCRIPT_IMPLEMENTS_SHIP_AI", false);
     }
 
     public static void load() {

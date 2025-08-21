@@ -76,6 +76,16 @@ public class GameView extends JFrame {
         add(createEastPanel(), BorderLayout.CENTER);
         add(createButtonPanel(), BorderLayout.SOUTH);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        // When supported, minimize to tray instead of closing when window is hidden
+        if (TrayManager.isSupported()) {
+            addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowIconified(java.awt.event.WindowEvent e) {
+                    // Minimize to tray on iconify
+                    TrayManager.hideWindowToTray();
+                }
+            });
+        }
 
         setResizable(false);
 //        pack();

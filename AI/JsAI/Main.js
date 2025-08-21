@@ -1,19 +1,12 @@
-importPackage(Packages.shipcraft.utils);
-importPackage(Packages.shipcraft.model);
-importPackage(Packages.shipcraft.core);
-importPackage(Packages.shipcraft.ai.ship);
+var Action = Java.type('shipcraft.model.Action');
+var ShipAI = Java.type('shipcraft.intrfc.ShipAI');
 
-v = new Packages.shipcraft.intrfc.ShipAI() {
-    getShipName: function(){
-        return "JsAI"
-    },
-    getAction: function(myShipId, field, isTeamMatch) {
-        return new Action("missile", 1,-1);
-    },
-    
-    getTeamName: function(){
-        return "JsAITeam"
-    }
-}
+var JsAiImpl = Java.extend(ShipAI, {
+  getShipName: function() { return 'JsAI'; },
+  getTeamName: function() { return 'JsAITeam'; },
+  getAction: function(myShipId, field, isTeamMatch) {
+    return new Action('missile', 1, -1);
+  }
+});
 
-//var t = JavaAdapter(Packages.shipcraft.intrfc.ShipAI, v);
+new JsAiImpl();

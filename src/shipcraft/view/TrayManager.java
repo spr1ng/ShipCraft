@@ -40,8 +40,6 @@ public class TrayManager {
 
     private void init() throws AWTException {
         if (!SystemTray.isSupported()) {
-            System.out.println("SystemTray is not supported");
-            JOptionPane.showMessageDialog(null, "You operation system is not supported SystemTray");
             return;
         }
 
@@ -72,6 +70,20 @@ public class TrayManager {
         });
         icon.setImageAutoSize(true);
         tray.add(icon);
+    }
+
+    public static boolean isSupported() {
+        return SystemTray.isSupported();
+    }
+
+    public static void hideWindowToTray() {
+        if (!SystemTray.isSupported()) {
+            return;
+        }
+        if (gameView != null && gameView.isVisible()) {
+            trayManager.showWindowItem.setLabel("Show");
+            gameView.setVisible(false);
+        }
     }
 
     private void showOrHideWindow() {

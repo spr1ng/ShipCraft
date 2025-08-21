@@ -2,20 +2,15 @@ from shipcraft.ai.ship import DefaultShipAI
 from shipcraft.model import Action
 
 class PythonAI(DefaultShipAI):
-    def __init__(self):
-        pass
+    def getAction(self, myShipId, field, isTeamMatch):
+        return Action('move')
 
-    def getUpgrade(myShipId):
-        return Action('width++')
-
-# Должен возвращать имя корабля
-    def getShipName():
+    def getShipName(self):
         return 'PythonShip'
 
-    # Должен возвращать название команды корабля
-    def getTeamName():
+    def getTeamName(self):
         return 'PythonShipTeam'
 
-pythonAi = PythonAI()
-#print pythonAi
+ai = PythonAI()
+ai
     
