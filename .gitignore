@@ -1,0 +1,6 @@
+.idea/
+/build/
+/dist/
+/out/
+*.iml
+AI/*.iml
